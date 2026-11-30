@@ -68,3 +68,26 @@ canvas {
   height: 500px;
 }
 
+/* Champs */
+input,
+select,
+button {
+    font-family: inherit;
+    color: var(--or-pale);
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid var(--bordure);
+    padding: 4px 8px;
+}
+
+li:hover {
+    background: #3a2410; 
+}
+
+input[type="number"] {
+    width: 4.5rem;
+    text-align: center;
+}
+
+button {
+    cursor: pointer;
+}
