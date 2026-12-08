@@ -1,6 +1,20 @@
+const pointsLabel = document.getElementById("points");
+const errorLabel = document.getElementById("erreur");
+const totalPoints = 30;
+let currentPoints = 30;
+
+const inputCharisma = document.getElementById("charme");
+const inputMagic = document.getElementById("resistance-magique");
+const inputStrength = document.getElementById("resistance-physique");
+const inputSpeech = document.getElementById("eloquence");
+const inputAgility = document.getElementById("agilite");
+const inputChance = document.getElementById("chance");
+const inputIntelligence = document.getElementById("intelligence");
+const inputs = [inputCharisma, inputMagic, inputStrength, inputSpeech, inputAgility, inputChance, inputIntelligence];
+
 const classSelector = document.getElementById("classe");
 
-const outputXp = document.getElementById("xp");
+const outputMana = document.getElementById("mana");
 const outputHunger = document.getElementById("faim");
 const outputThirst = document.getElementById("soif");
 const outputHealth = document.getElementById("vie");
@@ -12,74 +26,85 @@ const outputRange = document.getElementById("degats-portee");
 // Stat matrix
 // Each column is a class, each row is a stat, e.g [0][1] is warlord hunger
 const statMatrix = [
-    [ 75, 65, 60, 100, 20, 10, 100, 20 ],
-    [ 23, 50, 45, 45, 60, 100, 30, 40 ],
-    [ 16, 25, 20, 55, 80, 30, 85, 75 ],
-    [ 98, 75, 70, 80, 15, 25, 80, 10 ],
-    [ 66, 30, 25, 40, 65, 20, 55, 100 ],
+    [ 10, 65, 60, 100, 20, 10, 100, 20 ],
+    [ 100, 50, 45, 45, 60, 100, 30, 40 ],
+    [ 55, 25, 20, 55, 80, 30, 85, 75 ],
+    [ 25, 75, 70, 80, 15, 25, 80, 10 ],
+    [ 40, 30, 25, 40, 65, 20, 55, 100 ],
 ];
+
+function updatePoints() {
+    currentPoints = totalPoints;
+
+    inputs.forEach((inputTag) => {
+        let inputValue = inputTag.value;
+
+        if (inputValue > 8) {
+            inputValue = 8;
+        } else if (inputValue < 0) {
+            inputValue = 0;
+        }
+
+        currentPoints = currentPoints-inputValue;  
+    })
+
+    if (currentPoints < 0) {
+        errorLabel.style.visibility = 'visible';
+    } else {
+        errorLabel.style.visibility = 'hidden';
+    }
+
+    pointsLabel.textContent = currentPoints;
+}
 
 function setStatValue(outputTag, value) {
     outputTag.style.width = value + "%";
     outputTag.textContent = value + "%";
 }
 
-classSelector.addEventListener("change", (event) => {
+// A little verbose but whatever
+function setAllValues(characterIndex) {
+    setStatValue(outputMana, statMatrix[characterIndex][0]);
+    setStatValue(outputHunger, statMatrix[characterIndex][1]);
+    setStatValue(outputThirst, statMatrix[characterIndex][2]);
+    setStatValue(outputHealth, statMatrix[characterIndex][3]);
+    setStatValue(outputStealth, statMatrix[characterIndex][4]);
+    setStatValue(outputMagic, statMatrix[characterIndex][5]);
+    setStatValue(outputMelee, statMatrix[characterIndex][6]);
+    setStatValue(outputRange, statMatrix[characterIndex][7]);
+}
+
+classSelector.addEventListener("change", () => {
     let chosenClass = classSelector.value;
 
     switch(chosenClass) {
         case "troll_warlord":
-            setStatValue(outputXp, statMatrix[0][0]);
-            setStatValue(outputHunger, statMatrix[0][1]);
-            setStatValue(outputThirst, statMatrix[0][2]);
-            setStatValue(outputHealth, statMatrix[0][3]);
-            setStatValue(outputStealth, statMatrix[0][4]);
-            setStatValue(outputMagic, statMatrix[0][5]);
-            setStatValue(outputMelee, statMatrix[0][6]);
-            setStatValue(outputRange, statMatrix[0][7]);
+            setAllValues(0);
             break;
         case "spectre":
-            setStatValue(outputXp, statMatrix[1][0]);
-            setStatValue(outputHunger, statMatrix[1][1]);
-            setStatValue(outputThirst, statMatrix[1][2]);
-            setStatValue(outputHealth, statMatrix[1][3]);
-            setStatValue(outputStealth, statMatrix[1][4]);
-            setStatValue(outputMagic, statMatrix[1][5]);
-            setStatValue(outputMelee, statMatrix[1][6]);
-            setStatValue(outputRange, statMatrix[1][7]);
+            setAllValues(1);
             break;
         case "phantom_assassin_base":
-            setStatValue(outputXp, statMatrix[2][0]);
-            setStatValue(outputHunger, statMatrix[2][1]);
-            setStatValue(outputThirst, statMatrix[2][2]);
-            setStatValue(outputHealth, statMatrix[2][3]);
-            setStatValue(outputStealth, statMatrix[2][4]);
-            setStatValue(outputMagic, statMatrix[2][5]);
-            setStatValue(outputMelee, statMatrix[2][6]);
-            setStatValue(outputRange, statMatrix[2][7]);
+            setAllValues(2);
             break;
         case "zuus":
-            setStatValue(outputXp, statMatrix[3][0]);
-            setStatValue(outputHunger, statMatrix[3][1]);
-            setStatValue(outputThirst, statMatrix[3][2]);
-            setStatValue(outputHealth, statMatrix[3][3]);
-            setStatValue(outputStealth, statMatrix[3][4]);
-            setStatValue(outputMagic, statMatrix[3][5]);
-            setStatValue(outputMelee, statMatrix[3][6]);
-            setStatValue(outputRange, statMatrix[3][7]);
+            setAllValues(3);
             break;
         case "keeper_of_the_light":
-            setStatValue(outputXp, statMatrix[4][0]);
-            setStatValue(outputHunger, statMatrix[4][1]);
-            setStatValue(outputThirst, statMatrix[4][2]);
-            setStatValue(outputHealth, statMatrix[4][3]);
-            setStatValue(outputStealth, statMatrix[4][4]);
-            setStatValue(outputMagic, statMatrix[4][5]);
-            setStatValue(outputMelee, statMatrix[4][6]);
-            setStatValue(outputRange, statMatrix[4][7]);
+            setAllValues(4);
             break;
         default:
-            console.log("uh oh");
     }
-    
 });
+
+inputCharisma.addEventListener("input", updatePoints);
+inputMagic.addEventListener("input", updatePoints);
+inputStrength.addEventListener("input", updatePoints);
+inputSpeech.addEventListener("input", updatePoints);
+inputAgility.addEventListener("input", updatePoints);
+inputChance.addEventListener("input", updatePoints);
+inputIntelligence.addEventListener("input", updatePoints);
+
+// Init
+errorLabel.style.visibility = 'hidden';
+pointsLabel.textContent = currentPoints;

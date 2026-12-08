@@ -26,12 +26,12 @@ Documentation -> https://threejs.org/manual/#installation
 
     <main class="principale">
         <!-- Partie à gauche : -->
-        <ul class="box-style" id="ul-caracteristiques"> <!-- Ce sera pas nécesserement des "label", souvent ça va etre une liste de choix, changer plus tard au besoin -->
+        <form class="box-style" id="ul-caracteristiques">
             <h2>Caractéristiques du personnage</h2>
             <!-- Premièrement, les stats sans allocation des points de stats : -->
             <li>
                 <label for="classe">Classe</label>
-                <select id="classe" name="classe" >
+                <select id="classe" name="classe">
                     <option value="">Selectionner vote classe</option>
                     <option value="troll_warlord">Guerrier</option>
                     <option value="spectre">Magicien</option>
@@ -46,11 +46,42 @@ Documentation -> https://threejs.org/manual/#installation
             </li>
             <li>
                 <label for="sexe">Sexe</label>
-                <select id="sexe" name="sexe"></select>
+                <select id="sexe" name="sexe">
+                    <option value="default">Autre</option>
+                    <option value="female">Femelle</option>
+                    <option value="male">Male</option>
+                </select>
             </li>
             <li>
                 <label for="ville-naissance">Ville de naissance</label> <!-- Les choix sont afficher comme ça : "ville, pays". Comme ça l'utilisateur choisit la ville et le pays en même temps -->
-                <select id="ville-naissance" name="ville-naissance"></select>
+                <select id="ville-naissance" name="ville-naissance">
+                    <option value="default">Autre/Inconnu</option>
+                    <optgroup label="State of Oclana">
+                        <option value="Oxbay">Oxbay</option>
+                        <option value="Barth">Barth</option>
+                        <option value="Jastarnia">Jastarnia</option>    
+                    </optgroup>
+                    <optgroup label="Brautan Commonwealth">
+                        <option value="Madport">Madport</option>
+                        <option value="Moonville">Moonville</option>
+                        <option value="Griffith">Griffith</option>
+                        <option value="Haysprings">Haysprings</option>
+                        <option value="Wheatland">Wheatland</option>
+                    </optgroup>
+                    <optgroup label="Yamada kyōwakoku">
+                        <option value="Kazashika">Kazashika</option>
+                        <option value="Norala">Norala</option>
+                    </optgroup>
+                    <optgroup label="Veríssimo República">
+                        <option value="Sierra Vista">Sierra Vista</option>
+                        <option value="Porto Carracella">Porto Carracella</option>
+                        <option value="Cruzeiro">Cruzeiro</option>
+                    </optgroup>
+                    <optgroup label="Royaume de Pubreau">
+                        <option value="Bakkagerdi">Bakkagerdi</option>
+                        <option value="Kastagnak">Kastagnak</option>
+                    </optgroup>
+                </select>
             </li>
             <li>
                 <label for="alignement">Alignement moral</label> <!-- Sera pas un label, plutôt un boutton que lorsqu'on clique dessus on voit un diagramme comme elui dans le word qui s'affiche dans la zone de bas de page. Et selon les valeurs choisies par l'utilisateur, le champ diffère entre héros, gentil, neutre, vicieux, villain, diabolique, etc.., quelque chose comme ça -->
@@ -60,51 +91,61 @@ Documentation -> https://threejs.org/manual/#installation
                 <label for="background">Background / histoire</label> <!-- Champ dans lequel l'utilisateur peut inventer ce qu'il veut sur le background de son personnage -->
                 <textarea id="background" name="background" rows="4"></textarea>
             </li>
-            <li>
-                <label for="mana">Quantité de mana</label>
-                <output id="mana" name="mana">0</output>
-            </li>
             <!-- Deuxièmement, les stats où il faut répartir les points de stats : -->
             <!-- Les personnages de certaines classes pourrait starter avec un buff dans certaine catégories (faut que ça reste équilibré) -->
+            <h2>Statistiques du personnage</h2>
+            <p><span id="points"></span> points restants. Chaque statistique doit être en 0 et 8.</p>
+
+            <p id="erreur" style="color: red;">Points insuffisants. Retirez des niveaux.</p>
+
             <li>
-                <label for="aura">Aura</label> <!-- aura, charisme ou charme, faut choisir lequel est le meilleur -->
-                <input type="number" id="aura" name="aura" min="0" value="0">
+                <label for="charme">Charme</label>
+                <input type="number" id="charme" name="charme" min="0" max="8" value="0">
             </li>
             <li>
                 <label for="resistance-magique">Résistance magique</label>
-                <input type="number" id="resistance-magique" name="resistance-magique" min="0" value="0">
+                <input type="number" id="resistance-magique" name="resistance-magique" min="0" max="8" value="0">
             </li>
             <li>
                 <label for="resistance-physique">Résistance physique</label>
-                <input type="number" id="resistance-physique" name="resistance-physique" min="0" value="0">
+                <input type="number" id="resistance-physique" name="resistance-physique" min="0" max="8" value="0">
             </li>
             <li>
-                <label for="eloquence">Éloquence</label> <!-- voir si on laisse ou non, on pourrait l'inclure dans l'aura -->
-                <input type="number" id="eloquence" name="eloquence" min="0" value="0">
+                <label for="eloquence">Éloquence</label>
+                <input type="number" id="eloquence" name="eloquence" min="0" max="8" value="0">
             </li>
             <li>
-                <label for="agilite">Agilitée</label>
-                <input type="number" id="agilite" name="agilite" min="0" value="0">
+                <label for="agilite">Agilité</label>
+                <input type="number" id="agilite" name="agilite" min="0" max="8" value="0">
             </li>
-
             <li>
-                <label for="Chance">Chance</label>
-                <input type="number" id="Chance" name="Chance" min="0" value="0">
+                <label for="chance">Chance</label>
+                <input type="number" id="chance" name="chance" min="0" max="8" value="0">
             </li>
             <li>
                 <label for="intelligence">Intelligence</label> <!-- on pourrait l'appeler "ruse" aussi -->
-                <input type="number" id="intelligence" name="intelligence" min="0" value="0">
+                <input type="number" id="intelligence" name="intelligence" min="0" max="8" value="0">
             </li>
+
+            <p>Les capacités de personnage coûtent 6 points chacun, avec des rabais pour certaines classes.</p>
+
             <li>
                 <label for="pickpocket">Capacité de pickpocket</label>
-                <input type="number" id="pickpocket" name="pickpocket" min="0" value="0">
+                <input type="checkbox" id="pickpocket" name="pickpocket">
             </li>
             <li>
-                <label for="crochetage">Capacité de crochetage</label> <!-- Faut un tel nombre de points pour telle capacité, certaines capacités peuvent coûter moins chères pour telle classe. Par exemple, capacité d'escalade coûte moins cher pour assassin ou parler aux animaux coûte moins cher pour elfe-->
-                <input type="number" id="crochetage" name="crochetage" min="0" value="0">
+                <label for="crochetage">Capacité de crochetage</label>
+                <input type="checkbox" id="crochetage" name="crochetage">
             </li>
-            
-        </ul>
+            <li>
+                <label for="escalade">Capacité d'escalade</label>
+                <input type="checkbox" id="escalade" name="escalade">
+            </li>
+            <li>
+                <label for="animale">Capacité à parler avec les animaux</label>
+                <input type="checkbox" id="animale" name="animale">
+            </li>
+        </form>
 
         <!-- Character preview -->
         <div class="characterPreview" id="characterPreview"></div>  
@@ -113,9 +154,17 @@ Documentation -> https://threejs.org/manual/#installation
         <div class="stat-box box-style">
             <ul class="stat-column" id="ul-stats-fixes">
                 <li class="stat-list-item">
-                    <label class="label-stat" for="xp">Points d'XP</label> <!-- Est toujours de 0 car tous les utilisateurs commencent à 0 -->
+                    <label class="label-stat" for="arme">Arme</label>
+                    <output id="arme" name="arme">Aucune</output>
+                </li>
+                <li class="stat-list-item">
+                    <label class="label-stat" for="xp">Points d'XP</label>
+                    <output id="xp" name="xp">0 XP</output>
+                </li>
+                <li class="stat-list-item">
+                    <label class="label-stat" for="mana">Mana</label>
                     <div class="output-stat">
-                        <output id="xp" name="xp">0%</output>   
+                        <output id="mana" name="mana">0%</output>   
                     </div>
                 </li>
                 <li class="stat-list-item">
