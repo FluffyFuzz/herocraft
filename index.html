@@ -110,45 +110,65 @@ Documentation -> https://threejs.org/manual/#installation
         <div class="characterPreview" id="characterPreview"></div>  
 
         <!-- Partie en bas (Stats non-modifiables directement par l'utilisateur. Ce sera pas des labels, et sûrement pas sous forme de li non-plus, à modifier) : -->
-        <ul class="box-style stat-box" id="ul-stats-fixes">
-            <li class="stat-list-item">
-                <label for="xp">Points d'XP</label> <!-- Est toujours de 0 car tous les utilisateurs commencent à 0 -->
-                <output id="xp" name="xp">0</output>
-            </li>
-            <li class="stat-list-item">
-                <label for="faim">Faim</label> <!-- Clarification : pas l'état actuel de la faim, plutôt la capacité maximale de la jauge de faim. Ce champ dépend strictement de la classe choisie par l'utilisateur -->
-                <output id="faim" name="faim">0</output>
-            </li>
-            <li class="stat-list-item">
-                <label for="soif">Soif</label> <!-- Clarification : pas l'état actuel de la soif, plutôt la capacité maximale de la jauge de soif. Ce champ dépend strictement de la classe choisie par l'utilisateur -->
-                <output id="soif" name="soif">0</output>
-            </li>
-            <li class="stat-list-item">
-                <label for="vie">Points de vie</label> <!-- Clarification : pas le nombre actuel de points de vie, plutôt le nombre de points de vie maximal. Ce champ dépend strictement de la classe choisie par l'utilisateur -->
-                <output id="vie" name="vie">0</output>
-            </li>
-            <li class="stat-list-item">
-                <label for="discretion">Discrétion</label> <!-- Ce champ dépend strictement de la classe choisie par l'utilisateur -->
-                <output id="discretion" name="discretion">0</output>
-            </li>
-            <li class="stat-list-item">
-                <label for="degats-magiques">Dégâts magiques</label> <!-- Ce champ dépend strictement de la classe choisie par l'utilisateur -->
-                <output id="degats-magiques" name="degats-magiques">0</output>
-            </li>
-            <li class="stat-list-item">
-                <label for="degats-cac">Dégâts corps-à-corps</label> <!-- Ce champ dépend strictement de la classe choisie par l'utilisateur -->
-                <output id="degats-cac" name="degats-cac">0</output>
-            </li>
-            <li class="stat-list-item">
-                <label for="degats-portee">Dégâts de portée</label> <!-- Ce champ dépend strictement de la classe choisie par l'utilisateur -->
-                <output id="degats-portee" name="degats-portee">0</output>
-            </li>
-        </ul>  
+        <div class="stat-box box-style">
+            <ul class="stat-column" id="ul-stats-fixes">
+                <li class="stat-list-item">
+                    <label class="label-stat" for="xp">Points d'XP</label> <!-- Est toujours de 0 car tous les utilisateurs commencent à 0 -->
+                    <div class="output-stat">
+                        <output id="xp" name="xp">0%</output>   
+                    </div>
+                </li>
+                <li class="stat-list-item">
+                    <label class="label-stat" for="faim">Faim</label> <!-- Clarification : pas l'état actuel de la faim, plutôt la capacité maximale de la jauge de faim. Ce champ dépend strictement de la classe choisie par l'utilisateur -->
+                    <div class="output-stat">
+                        <output id="faim" name="faim">0%</output>
+                    </div>
+                </li>
+                <li class="stat-list-item">
+                    <label class="label-stat" for="soif">Soif</label> <!-- Clarification : pas l'état actuel de la soif, plutôt la capacité maximale de la jauge de soif. Ce champ dépend strictement de la classe choisie par l'utilisateur -->
+                    <div class="output-stat">
+                        <output id="soif" name="soif">0%</output>
+                    </div>
+                </li>
+                <li class="stat-list-item">
+                    <label class="label-stat" for="vie">Points de vie</label> <!-- Clarification : pas le nombre actuel de points de vie, plutôt le nombre de points de vie maximal. Ce champ dépend strictement de la classe choisie par l'utilisateur -->
+                    <div class="output-stat">
+                        <output id="vie" name="vie">0%</output>
+                    </div>
+                </li>
+                <li class="stat-list-item">
+                    <label class="label-stat" for="discretion">Discrétion</label> <!-- Ce champ dépend strictement de la classe choisie par l'utilisateur -->
+                    <div class="output-stat">
+                        <output id="discretion" name="discretion">0%</output>
+                    </div>
+                </li>
+                <li class="stat-list-item">
+                    <label class="label-stat" for="degats-magiques">Dégâts magiques</label> <!-- Ce champ dépend strictement de la classe choisie par l'utilisateur -->
+                    <div class="output-stat">
+                        <output id="degats-magiques" name="degats-magiques">0%</output>
+                    </div>
+                </li>
+                <li class="stat-list-item">
+                    <label class="label-stat" for="degats-cac">Dégâts corps-à-corps</label> <!-- Ce champ dépend strictement de la classe choisie par l'utilisateur -->
+                    <div class="output-stat">
+                        <output id="degats-cac" name="degats-cac">0%</output>
+                    </div>
+                </li>
+                <li class="stat-list-item">
+                    <label class="label-stat" for="degats-portee">Dégâts de portée</label> <!-- Ce champ dépend strictement de la classe choisie par l'utilisateur -->
+                    <div class="output-stat">
+                        <output id="degats-portee" name="degats-portee">0%</output>
+                    </div>
+                </li>
+            </ul>      
+        </div>
+        
     </main>
 
     <div class="brique-droite"></div>
     
     <!-- Voir si on ajoute la partie des stats physiques (facial features, taille, pilosité, etc...) -->
     <script type="module" src="./js/main.js"></script>
+    <script type="module" src="./js/stat.js"></script>
 </body>
 </html>
