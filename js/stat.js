@@ -27,6 +27,26 @@ const inputs = [
     inputClimbing,
     inputAnimal
 ];
+const alignIntention = document.getElementById("intention");
+const alignEgo = document.getElementById("ego");
+const alignHonest = document.getElementById("honnetete");
+const alignAggressive = document.getElementById("aggresif");
+const alignLaw = document.getElementById("loi");
+const alignments = [
+    alignIntention,
+    alignEgo,
+    alignHonest,
+    alignAggressive,
+    alignLaw
+];
+const defaultAlign = 50;
+let currentAlign = 50; // Default value
+let alignText = "";
+
+const alignementOpen = document.getElementById("alignement");
+const alignementClose = document.getElementById("alignement-close-btn");
+const alignmentBox = document.getElementById("alignment-box");
+const alignmentImg = document.getElementById("alignImg");
 
 const classSelector = document.getElementById("classe");
 let currentClass = 999; // Random unused value, since 0 is used.
@@ -69,6 +89,12 @@ function resetStats() {
     displayPoints();
 }
 
+function resetAlignment() {
+    alignmentBox.reset();
+    currentAlign = defaultAlign;
+    displayAlignment();
+}
+
 function displayPoints() {
     if (currentPoints < 0) {
         errorLabel.style.visibility = 'visible';
@@ -76,6 +102,26 @@ function displayPoints() {
         errorLabel.style.visibility = 'hidden';
     }
     pointsLabel.textContent = currentPoints;
+}
+
+function displayAlignment() {
+    if (currentAlign < 20) {
+        alignText = "Cruel";
+        alignImg.src = "/assets/img/devil.png";
+    } else if (currentAlign < 40) {
+        alignText = "Fourbe";
+        alignImg.src = "/assets/img/goblin.png";
+    } else if (currentAlign < 60) {
+        alignText = "Neutre";
+        alignImg.src = "/assets/img/neutral.png";
+    } else if (currentAlign < 80) {
+        alignText = "Vertueux";
+        alignImg.src = "/assets/img/smirk.png";
+    } else {
+        alignText = "Héroïque";
+        alignImg.src = "/assets/img/hero.png";
+    }
+    console.log(alignText);
 }
 
 function updateSkillPoints() {
@@ -101,10 +147,23 @@ function updateSkillPoints() {
                 currentPoints = currentPoints - inputValue;     
             }
         })
-
         displayPoints();
     }
-    
+}
+
+function updateAlignment() {
+    let currentAlignNum = defaultAlign;
+
+    alignments.forEach((alignmentTag) => {
+        let alignmentTagValue = Number(alignmentTag.value);
+
+        currentAlignNum = currentAlignNum + alignmentTagValue;
+    })
+
+    currentAlignNum = currentAlignNum / 5
+    currentAlign = currentAlignNum;
+    console.log(currentAlignNum);
+    displayAlignment()
 }
 
 function setStatValue(outputTag, value, suffix) {
@@ -113,6 +172,7 @@ function setStatValue(outputTag, value, suffix) {
       outputTag.style.backgroundColor = "transparent";  
     } else {
         outputTag.style.width = value + "%";
+        outputTag.style.backgroundColor = "rgb(146, 0, 0)";  
     }
     outputTag.textContent = value + suffix;
 }
@@ -159,6 +219,18 @@ classSelector.addEventListener("change", () => {
     }
 });
 
+alignementOpen.addEventListener("click", () => {
+    if (alignmentBox.style.display == "block") {
+        alignmentBox.style.display = "";
+    } else {
+        alignmentBox.style.display = "block";
+    }
+});
+
+alignementClose.addEventListener("click", () => {
+    alignmentBox.style.display = "";
+});
+
 inputCharisma.addEventListener("input", updateSkillPoints);
 inputMagic.addEventListener("input", updateSkillPoints);
 inputStrength.addEventListener("input", updateSkillPoints);
@@ -171,7 +243,14 @@ inputLockpick.addEventListener("input", updateSkillPoints);
 inputClimbing.addEventListener("input", updateSkillPoints);
 inputAnimal.addEventListener("input", updateSkillPoints);
 
+alignIntention.addEventListener("input", updateAlignment);
+alignEgo.addEventListener("input", updateAlignment);
+alignHonest.addEventListener("input", updateAlignment);
+alignAggressive.addEventListener("input", updateAlignment);
+alignLaw.addEventListener("input", updateAlignment);
+
 // Init
 document.getElementById("char-form").reset(); // Force full reset on page refresh
 resetStats();
+resetAlignment();
 displayPoints();

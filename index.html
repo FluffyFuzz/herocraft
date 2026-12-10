@@ -211,9 +211,40 @@ Documentation -> https://threejs.org/manual/#installation
                         <output id="degats-portee" name="degats-portee">0%</output>
                     </div>
                 </li>
-            </ul>      
+            </ul>
+            <img class="alignement-image" id="alignImg" src="/assets/img/neutral.png">
         </div>
         
+        <form class="box-style alignment-box" id="alignment-box">
+            <button type="button" id="alignement-close-btn">Fermer</button>
+            <ul class="stat-column" id="ul-stats-fixes">
+                <li class="stat-list-item">
+                    <label class="label-stat" for="intention">Mal intentionné</label>
+                    <input type="range" class="output-range" id="intention" min="1" max="100" value="50">
+                    <label class="label-stat label-right" for="intention">Bien intentionné</label>
+                </li>
+                <li class="stat-list-item">
+                    <label class="label-stat" for="ego">Egoïste</label>
+                    <input type="range" class="output-range" id="ego" min="1" max="100" value="50">
+                    <label class="label-stat label-right" for="ego">Altruiste</label>
+                </li>
+                <li class="stat-list-item">
+                    <label class="label-stat" for="honnetete">Corrompu</label>
+                    <input type="range" class="output-range" id="honnetete" min="1" max="100" value="50">
+                    <label class="label-stat label-right" for="honnetete">Intègre</label>
+                </li>
+                <li class="stat-list-item">
+                    <label class="label-stat" for="aggresif">Agressif</label>
+                    <input type="range" class="output-range" id="aggresif" min="1" max="100" value="50">
+                    <label class="label-stat label-right" for="aggresif">Passif</label>
+                </li>
+                <li class="stat-list-item">
+                    <label class="label-stat" for="loi">Désobéit à la loi</label>
+                    <input type="range" class="output-range" id="loi" min="1" max="100" value="50">
+                    <label class="label-stat label-right" for="loi">Obéit à la loi</label>
+                </li>
+            </ul> 
+        </form>
     </main>
 
     <div class="brique-droite"></div>
