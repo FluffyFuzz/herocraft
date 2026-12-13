@@ -107,19 +107,19 @@ function displayPoints() {
 function displayAlignment() {
     if (currentAlign < 20) {
         alignText = "Cruel";
-        alignImg.src = "/assets/img/devil.png";
+        alignImg.src = "./assets/img/devil.png";
     } else if (currentAlign < 40) {
         alignText = "Fourbe";
-        alignImg.src = "/assets/img/goblin.png";
+        alignImg.src = "./assets/img/goblin.png";
     } else if (currentAlign < 60) {
         alignText = "Neutre";
-        alignImg.src = "/assets/img/neutral.png";
+        alignImg.src = "./assets/img/neutral.png";
     } else if (currentAlign < 80) {
         alignText = "Vertueux";
-        alignImg.src = "/assets/img/smirk.png";
+        alignImg.src = "./assets/img/smirk.png";
     } else {
         alignText = "Héroïque";
-        alignImg.src = "/assets/img/hero.png";
+        alignImg.src = "./assets/img/hero.png";
     }
     console.log(alignText);
 }
